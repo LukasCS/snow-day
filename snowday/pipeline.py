@@ -10,7 +10,7 @@ Tables made (names as they would be in Snowflake):
     SNOW_CHANCE      share of days with snow by daily high and rain/no rain (2012-2014 only)
     SNOW_RULE_EVAL   a "wet and high at or below T" snow rule: T picked on 2012-2014, scored on 2015
 
-Run it:  python -m snowday.pipeline   (writes CSV files to data/out and site/data)
+Run it:  python -m snowday.pipeline   (writes CSV files to site/data, which the app reads)
 """
 from __future__ import annotations
 
@@ -286,7 +286,7 @@ def main() -> None:
     from snowday.session import get_session
 
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--out", nargs="*", default=[str(ROOT / "data" / "out"), str(ROOT / "site" / "data")])
+    p.add_argument("--out", nargs="*", default=[str(ROOT / "site" / "data")])
     args = p.parse_args()
     session = get_session()
     started = dt.datetime.now(dt.timezone.utc)
