@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-17",
+  "snowpark": "1.60.0",
+  "pandas": "2.3.3",
+  "mode": "local testing",
+  "seconds": 4.0
+}

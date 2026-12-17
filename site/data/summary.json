@@ -1,0 +1,49 @@
+{
+  "rows_loaded": 2922,
+  "cities": [
+    "New York",
+    "Seattle"
+  ],
+  "first_day": "2012-01-01",
+  "last_day": "2015-12-31",
+  "snow_days": {
+    "New York": 93,
+    "Seattle": 26
+  },
+  "frost_days": {
+    "New York": 294,
+    "Seattle": 88
+  },
+  "snowiest_winter": {
+    "New York": {
+      "winter_start": 2012,
+      "snow_days": 24
+    },
+    "Seattle": {
+      "winter_start": 2012,
+      "snow_days": 6
+    }
+  },
+  "longest_freeze": {
+    "New York": {
+      "days": 38,
+      "start": "2015-01-25",
+      "end": "2015-03-03"
+    },
+    "Seattle": {
+      "days": 13,
+      "start": "2013-01-10",
+      "end": "2013-01-22"
+    }
+  },
+  "snow_rule": {
+    "picked_threshold_c": 6.0,
+    "test_year": 2015,
+    "test_precision": 0.607,
+    "test_recall": 0.85,
+    "test_f1": 0.708,
+    "test_tp": 17,
+    "test_fp": 11,
+    "test_fn": 3
+  }
+}

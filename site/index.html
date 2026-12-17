@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snow Day - Snowpark and Streamlit in the browser</title>
+  <meta name="description" content="Snow and frost in Seattle and New York from NOAA records. Tables made with Snowpark DataFrames; the Streamlit app runs in this tab with stlite.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    #note { padding: 12px 20px; background: #eef4fb; border-bottom: 1px solid #c9dbef; font-size: 14px; line-height: 1.5; }
+    #note a { color: #0b5cad; }
+  </style>
+</head>
+<body>
+  <div id="note">
+    <strong>Snow Day</strong>: this is a Streamlit app running in your browser tab with
+    <a href="https://github.com/whitphx/stlite">stlite</a> (Python in WebAssembly). No server is involved.
+    The first load downloads Python and pandas (tens of megabytes) and can take 20 to 60 seconds.
+    The tables it reads were made by the Snowpark pipeline in
+    <a href="https://github.com/LukasCS/snow-day">github.com/LukasCS/snow-day</a>.
+  </div>
+  <div id="root"></div>
+  <noscript>This page needs JavaScript: it runs Python in the browser.</noscript>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+    const data = ["monthly_summary.csv", "winter_summary.csv", "freeze_streaks.csv", "snow_chance.csv",
+                  "snow_rule_eval.csv", "daily_weather.csv", "summary.json", "run.json"];
+    const files = { "streamlit_app.py": { url: "./streamlit_app.py" } };
+    for (const name of data) files["data/" + name] = { url: "./data/" + name };
+    mount(
+      {
+        requirements: [],
+        entrypoint: "streamlit_app.py",
+        files,
+        streamlitConfig: { "client.toolbarMode": "viewer" },
+      },
+      document.getElementById("root"),
+    );
+  </script>
+</body>
+</html>
