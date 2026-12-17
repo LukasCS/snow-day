@@ -53,6 +53,7 @@ def test_iff_column_in_grouped_sum(daily_df):
 
 
 def test_product_in_grouped_sum(daily_df):
-    m = daily_df.group_by("LOCATION").agg(F.sum(F.col("PRECIP_MM") * F.col("IS_SNOW")).alias("P"))
-    got = {r.LOCATION: r.P for r in m.collect()}
-    assert round(got["Seattle"], 1) == 222.4
+    winter = P.materialize(daily_df.filter(F.col("WINTER_START").is_not_null()), "Q_WINTER")
+    m = winter.group_by("LOCATION", "WINTER_START").agg(F.sum(F.col("PRECIP_MM") * F.col("IS_SNOW")).alias("P"))
+    got = {(r.LOCATION, int(r.WINTER_START)): r.P for r in m.collect()}
+    assert round(got[("New York", 2013)], 1) == 161.2
