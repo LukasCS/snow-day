@@ -292,6 +292,12 @@ def main() -> None:
     started = dt.datetime.now(dt.timezone.utc)
     summary = run(session, [pathlib.Path(o) for o in args.out])
     seconds = (dt.datetime.now(dt.timezone.utc) - started).total_seconds()
+    import snowflake.snowpark
+
+    run_info = {"date": started.date().isoformat(), "snowpark": snowflake.snowpark.__version__,
+                "pandas": pd.__version__, "mode": "local testing", "seconds": round(seconds, 1)}
+    for o in args.out:
+        (pathlib.Path(o) / "run.json").write_text(json.dumps(run_info, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     print(f"pipeline finished in {seconds:.1f} s")
 
