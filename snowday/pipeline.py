@@ -121,7 +121,8 @@ def winter_summary(d: DataFrame) -> DataFrame:
             F.sum("IS_ICE_DAY").alias("ICE_DAYS"),
             F.min("TMIN_C").alias("COLDEST_TMIN_C"),
             # PRECIP_MM * IS_SNOW, not IFF(IS_SNOW = 1, PRECIP_MM, 0): in Snowpark 1.60.0 local testing
-            # an IFF that returns a column inside a grouped SUM gave NaN (see the quirk tests).
+            # the IFF form gave NaN for most winters when run from this pipeline. Both forms mean the
+            # same in Snowflake; tests/test_pipeline.py checks this column against pandas.
             F.sum(F.col("PRECIP_MM") * F.col("IS_SNOW")).alias("SNOW_DAY_PRECIP_MM"),
         )
         # The data starts in January 2012 and ends in December 2015, so winters 2011 and 2015 are partial.

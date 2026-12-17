@@ -1,4 +1,4 @@
-"""Shows why pipeline.materialize() and pipeline.to_frame() exist, and why one SUM multiplies.
+"""Shows why pipeline.materialize() and pipeline.to_frame() exist.
 
 In snowflake-snowpark-python 1.60.0 local testing, an aggregate with a compound IFF over a
 filtered DataFrame that has not been saved returned NaN. Saving the filtered rows first gives
@@ -44,16 +44,3 @@ def test_collect_after_sort(daily_df):
     row = P.to_frame(m).iloc[0]
     assert (row.LOCATION, int(row.YEAR), int(row.MONTH), int(row.SNOW)) == ("New York", 2012, 1, 6)
 
-
-@pytest.mark.xfail(reason="Snowpark 1.60.0 local testing: IFF returning a column inside a grouped SUM gives NaN", strict=False)
-def test_iff_column_in_grouped_sum(daily_df):
-    m = daily_df.group_by("LOCATION").agg(F.sum(F.iff(F.col("IS_SNOW") == 1, F.col("PRECIP_MM"), F.lit(0.0))).alias("P"))
-    got = {r.LOCATION: r.P for r in m.collect()}
-    assert round(got["Seattle"], 1) == 222.4
-
-
-def test_product_in_grouped_sum(daily_df):
-    winter = P.materialize(daily_df.filter(F.col("WINTER_START").is_not_null()), "Q_WINTER")
-    m = winter.group_by("LOCATION", "WINTER_START").agg(F.sum(F.col("PRECIP_MM") * F.col("IS_SNOW")).alias("P"))
-    got = {(r.LOCATION, int(r.WINTER_START)): r.P for r in m.collect()}
-    assert round(got[("New York", 2013)], 1) == 161.2
