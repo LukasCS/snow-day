@@ -244,7 +244,7 @@ def run(session: Session, out_dirs: list[pathlib.Path], csv_path: pathlib.Path =
         for name, pdf in frames.items():
             pdf.to_csv(out / f"{name.lower()}.csv", index=False, encoding="utf-8", float_format="%.4f",
                        lineterminator="\n")
-        (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     return summary
 
 
