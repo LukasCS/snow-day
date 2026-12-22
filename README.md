@@ -112,3 +112,11 @@ same commands work on Windows 11.
 - **Browser screenshots.** The pictures in `shots/` are drawn with matplotlib from the same tables
   the app shows, and each one says so. Replace them with `python tools/take_shots.py`.
 - **CI and the Pages deploy** have not run (no repository yet).
+
+## Screenshots
+
+![Top](shots/browser-1-top.png)
+
+![Will it snow](shots/browser-2-will-it-snow.png)
+
+![Frost runs](shots/browser-3-frost-runs.png)
